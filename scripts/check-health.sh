@@ -163,7 +163,7 @@ section "Skills"
     dups="$(find skills -name SKILL.md -print0 2>/dev/null | xargs -0 grep -h '^name:' 2>/dev/null | sed 's/^name:[[:space:]]*//' | sort | uniq -d | wc -l | tr -d ' ')"
     if [ "${dups:-0}" -gt 0 ]; then deduct 10; add_risk "Duplicate skill names detected; trigger behavior may be ambiguous."; add_rec "Rename or consolidate duplicate skills."; fi
   else
-    deduct 10; add_risk "No skills/ directory found; package capabilities may not be installed."; add_rec "Install or migrate the starter skill package into workspace/skills."
+    deduct 10; add_risk "No skills/ directory found; package capabilities may not be installed."; add_rec "Install or migrate the skill package into workspace/skills."
   fi
 } >> "$REPORT" 2>&1
 
