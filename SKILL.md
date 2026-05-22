@@ -29,6 +29,26 @@ Prioritize evidence over guesswork:
 7. **Cron / heartbeat** — whether recurring routines exist, especially GitHub sync and health checks.
 8. **Operational readiness** — top risks, what the agent can assume, what needs human approval.
 
+
+## First-run wizard
+
+When the user installs this skill, asks how to configure it, or runs it for the first time, use `references/onboarding-wizard.md`.
+
+The wizard should explain the skill in plain language and ask preferences one at a time:
+
+- target workspace/agent;
+- profile: personal, student, internal-test, client-production, or group-public;
+- GitHub/private backup preference;
+- sync frequency: manual, daily, or recommendation-only;
+- memory and optional `claude-mem`;
+- whether audio/documents may contain sensitive data;
+- autonomy level: audit-only, fix-capable-after-approval, or full-maintenance-with-approval-gates;
+- report style: quick, standard, or deep.
+
+Do not ask for tokens, passwords, API keys, login codes, private keys, or OAuth secrets in chat.
+
+After the wizard, summarize preferences and ask before running the first read-only check.
+
 ## Standard command
 
 From the workspace root:

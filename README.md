@@ -17,6 +17,28 @@ cp -R SKILL.md scripts references ~/.openclaw/workspace/skills/check-health/
 
 Start a new OpenClaw session so the skill metadata is loaded.
 
+
+## First-run wizard
+
+This repository includes an onboarding wizard reference for agents:
+
+```text
+references/onboarding-wizard.md
+```
+
+On first use, the agent should explain what Check Health does and ask preferences one at a time:
+
+- target workspace/agent;
+- usage profile;
+- GitHub/private backup preference;
+- sync frequency;
+- memory/`claude-mem`;
+- sensitive audio/documents;
+- autonomy level;
+- report style.
+
+The wizard does not collect secrets. It should never ask for tokens, passwords, API keys, login codes, private keys, or OAuth secrets in chat.
+
 ## Run the bundled audit
 
 From an OpenClaw workspace:
